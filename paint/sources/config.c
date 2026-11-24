@@ -390,6 +390,9 @@ void config_init() {
 		ui_touch_speed = 0.5;
 	}
 #endif
+	if (config_texture_res_size(g_config->layer_res) > LAYERS_RESOLUTION_MAX) {
+		g_config->layer_res = config_get_texture_res_pos(LAYERS_RESOLUTION_MAX);
+	}
 	base_res = g_config->layer_res;
 	config_set_texture_res(g_config->layer_res);
 	keymap_load();

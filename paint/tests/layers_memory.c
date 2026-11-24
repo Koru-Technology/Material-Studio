@@ -1,6 +1,6 @@
 #include "global.h"
 
-// Memory for layers (iOS): at 8K new layers are added until one is refused. The app refuses it (layers_can_allocate,
+// Memory for layers (iOS): at 4K new layers are added until one is refused. The app refuses it (layers_can_allocate,
 // a toast) instead of being ended by iOS, the refusal is for memory (not the layer count cap), a duplicate is refused
 // too, and an undo that brings back a deleted layer is not refused. Prints the memory left at each step: the reserve is
 // judged from it. Elsewhere the memory is not known: skipped.

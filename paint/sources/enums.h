@@ -465,9 +465,10 @@ typedef enum {
 	TEXTURE_RES_CUSTOM   = 4,
 } texture_res_t;
 
-// Largest working resolution, either side (layers_resolution_valid)
+// Largest working resolution, either side (layers_resolution_valid). iOS: 4K, an 8K layer and its targets take most
+// of an 8 GB iPad's memory (layers_can_allocate)
 #ifdef IRON_IOS
-#define LAYERS_RESOLUTION_MAX 8192
+#define LAYERS_RESOLUTION_MAX 4096
 #else
 #define LAYERS_RESOLUTION_MAX 16384
 #endif

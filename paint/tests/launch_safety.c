@@ -141,6 +141,22 @@ void next() {
 		check(!project_modified_get(), "saved again");
 		script_project_new();
 	}
+	else if (step == 11) {
+		if (layers_memory_available_mb() >= 0) { // iOS: 4K at most
+			check(!layers_resolution_begin(8192, 8192), "8K is not a working resolution on iOS");
+			check(layers_resolution_begin(4096, 4096), "4K is");
+		}
+	}
+	else if (step == 12) {
+		if (layers_resolution_running()) {
+			script_notify_on_next_frame(next);
+			return;
+		}
+		if (layers_memory_available_mb() >= 0) {
+			check(config_get_texture_res_x() == 4096, "the project at 4K");
+		}
+		script_project_new();
+	}
 	else {
 		printf("[launch_safety] %d checks, %d failures", checks, fails);
 		printf(fails == 0 ? "LAUNCH_SAFETY PASS" : "LAUNCH_SAFETY FAIL");

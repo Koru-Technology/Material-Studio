@@ -801,6 +801,10 @@ void project_new(bool reset_layers) {
 	g_project->packed_assets    = any_array_create_from_raw((void *[]){}, 0);
 	g_context->ddirty           = 4;
 	if (reset_layers) {
+		if (!layers_resolution_valid(config_get_texture_res_x(), config_get_texture_res_y())) { // After a larger project made elsewhere
+			base_res = config_get_texture_res_pos(LAYERS_RESOLUTION_MAX);
+			config_set_texture_res(base_res);
+		}
 		bool res_changed = g_project->_->layers->buffer[0]->texpaint->width != config_get_texture_res_x() ||
 		                   g_project->_->layers->buffer[0]->texpaint->height != config_get_texture_res_y();
 		while (g_project->_->layers->length > 0) {

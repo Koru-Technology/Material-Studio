@@ -1711,6 +1711,7 @@ void                   config_set_texture_res(i32 pos);
 i32                    config_get_texture_res_x();
 i32                    config_get_texture_res_y();
 i32                    config_get_texture_res_pos(i32 i);
+i32                    config_texture_res_size(i32 pos);
 void                   config_load_theme(char *theme, bool tag_redraw);
 bool                   config_is_iphone();
 bool                   config_is_raytrace_fast();
