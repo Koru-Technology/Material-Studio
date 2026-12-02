@@ -63,7 +63,8 @@ typedef struct {
 // Build flags, set by the root project and read by the projects it adds
 typedef struct {
 	char *name;
-	char *package;
+	char *package; // Bundle identifier on Apple platforms
+	char *team;    // Apple development team id, empty for none
 	char *dirname; // Root project directory
 	bool  release;
 	bool  embed;

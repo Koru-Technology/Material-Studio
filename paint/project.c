@@ -3,6 +3,7 @@
 project_t *main() {
 	flags->name                = "MaterialStudio";
 	flags->package             = "technology.koru.materialstudio";
+	flags->team                = "WZ45C8B672";
 	flags->embed               = has_arg("--embed"); // !has_arg("--debug"); // clang 19
 	flags->with_physics        = true;
 	flags->with_nfd            = true;

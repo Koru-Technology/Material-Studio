@@ -86,7 +86,8 @@ typedef struct project {
 
 typedef struct {
 	char *name;
-	char *package;
+	char *package; // Bundle identifier on Apple platforms
+	char *team;    // Apple development team id, empty for none
 	char *dirname; // Root project directory, always with forward slashes
 	bool  release;
 	bool  embed;

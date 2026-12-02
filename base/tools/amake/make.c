@@ -482,6 +482,7 @@ void minic_register_builtins(void) {
 	MINIC_STRUCT(flags_t);
 	MINIC_S(name);
 	MINIC_S(package);
+	MINIC_S(team);
 	MINIC_S(dirname);
 	MINIC_B(release);
 	MINIC_B(embed);
@@ -553,6 +554,7 @@ project_t *load_project(char *directory, bool is_root) {
 		memset(&flags, 0, sizeof(flags));
 		flags.name    = "Armory";
 		flags.package = "org.armory3d";
+		flags.team    = "";
 		flags.dirname = path_slashes(dir);
 		flags.release = !goptions.debug;
 	}

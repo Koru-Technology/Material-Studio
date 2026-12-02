@@ -14,7 +14,7 @@ All commands run from `paint/`.
 ../base/make
 cd build
 xcodebuild -project MaterialStudio.xcodeproj -scheme MaterialStudio -configuration Release \
-  -derivedDataPath dd_mac CODE_SIGN_IDENTITY="-"
+  -derivedDataPath dd_mac -allowProvisioningUpdates
 ```
 
 The app is at `build/dd_mac/Build/Products/Release/MaterialStudio.app`.
@@ -25,12 +25,10 @@ The app is at `build/dd_mac/Build/Products/Release/MaterialStudio.app`.
 ../base/make --target ios
 cd build
 xcodebuild -project MaterialStudio.xcodeproj -scheme MaterialStudio -configuration Release \
-  -destination generic/platform=iOS -derivedDataPath dd -allowProvisioningUpdates \
-  PRODUCT_BUNDLE_IDENTIFIER=technology.koru.materialstudio DEVELOPMENT_TEAM=<team id> \
-  CODE_SIGN_IDENTITY="Apple Development"
+  -destination generic/platform=iOS -derivedDataPath dd -allowProvisioningUpdates
 ```
 
-`CODE_SIGN_IDENTITY="Apple Development"` is needed; the generated project's default identity fails to sign. The team id is shown in Xcode under Signing & Capabilities, or in your Apple developer account.
+The bundle id (`technology.koru.materialstudio`) and the Apple development team are set in `paint/project.c`. Both builds sign with that team's Apple Development certificate, so Xcode must be signed in to an account on the team (Xcode Settings → Accounts). A new iPad has to be registered with the team once: build with `-destination id=<hardware UDID> -allowProvisioningDeviceRegistration` while it is connected.
 
 ## Shaders
 

@@ -993,10 +993,10 @@ static void xc_export(project_t *project) {
 		any_array_push(frameworks, framework);
 	}
 
-	char *bundle  = string("org.armory3d.%s", str_lower(project->name));
+	char *bundle  = flags.package;
 	char *version = project->ios.version != NULL ? project->ios.version : "1.0";
 	char *build   = project->ios.build != NULL ? project->ios.build : "1";
-	char *team    = starts_with(from, "/Users/lubos/") ? "AUW6AHHL4Q" : "";
+	char *team    = flags.team;
 
 	char *project_id                   = new_path_id("_projectId");
 	char *app_file_id                  = new_path_id("_appFileId");
